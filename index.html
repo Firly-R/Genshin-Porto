@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Traveler</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+
+            --anemo: #73dcbd;
+            --geo: #fbce69;
+            --electro: #c18ded;
+            --dendro: #a5c83b;
+            --hydro: #4cc2f1;
+            --pyro: #f26522;
+            --cryo: #99ffff;
+
+            --bg-dark: #08090c;
+            --text-light: #e5e7eb;
+            --active-color: var(--anemo);
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .genshin-font {
+            font-family: 'Cinzel', serif;
+        }
+
+        .genshin-badge {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 999px;
+            padding: 6px 16px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            color: #e0d7c1;
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(4px);
+        }
+
+        .genshin-badge i {
+            color: #d4af37;
+            margin-right: 8px;
+            font-size: 1rem;
+        }
+
+        .genshin-panel {
+            background: rgba(17, 18, 24, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            position: relative;
+            box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.8), 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(12px);
+        }
+
+        .genshin-panel::before,
+        .genshin-panel::after {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            border: 2px solid var(--active-color);
+            opacity: 0.7;
+            transition: all 0.8s ease;
+            z-index: 10;
+        }
+
+        .genshin-panel::before {
+            top: -2px;
+            left: -2px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .genshin-panel::after {
+            bottom: -2px;
+            right: -2px;
+            border-left: none;
+            border-top: none;
+        }
+
+        .genshin-panel:hover::before,
+        .genshin-panel:hover::after {
+            width: 30px;
+            height: 30px;
+            opacity: 1;
+        }
+
+        .genshin-stat-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 4px;
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.5s ease;
+        }
+
+        .genshin-stat-box:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateX(4px);
+        }
+
+        #genshin-loader {
+            position: fixed;
+            inset: 0;
+            background-color: #ffffff;
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 1.2s ease-out, visibility 1.2s ease-out;
+        }
+
+        .loader-logo-container {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .loading-element {
+            font-size: 2rem;
+            color: #1f2329;
+            opacity: 0.4;
+            transition: all 0.8s ease-in-out;
+            transform: scale(0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .loading-element.nyala {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .loading-element img {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            filter: grayscale(100%) brightness(0.3);
+            transition: all 0.8s ease-in-out;
+        }
+
+        .loading-element.nyala img {
+            filter: grayscale(0%) brightness(1);
+        }
+
+        .loading-text {
+            font-family: 'Cinzel', serif;
+            color: #1f2329;
+            letter-spacing: 0.4em;
+            font-size: 0.85rem;
+            font-weight: 600;
+            opacity: 0.8;
+            animation: pulse 2.5s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.4;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #050608;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--active-color);
+            border-radius: 10px;
+            box-shadow: 0 0 10px var(--active-color);
+            transition: background 1s ease;
+        }
+
+        .glass-nav {
+            background: rgba(8, 9, 12, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: all 0.5s ease;
+            text-shadow: 0 0 0 transparent;
+        }
+
+        .nav-link::after {
+            content: '✦';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            color: var(--active-color);
+            font-size: 0.9rem;
+            text-shadow: 0 0 10px var(--active-color);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .nav-link.active::after {
+            transform: translateX(-50%) scale(1);
+        }
+
+        .region-section {
+            min-height: 100vh;
+            position: relative;
+            padding: 120px 20px 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .bg-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(8, 9, 12, 0.85);
+            z-index: 1;
+        }
+
+        .section-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+
+        #home {
+            background-image: url('assets/mondo.jpg');
+        }
+
+        #about {
+            background-image: url('assets/liyuee.jpg');
+        }
+
+        #experience {
+            background-image: url('assets/inazuma.jpg');
+        }
+
+        #skills {
+            background-image: url('assets/sumeru.jpg');
+        }
+
+        #projects {
+            background-image: url('assets/fontaine.png');
+        }
+
+        #achievements {
+            background-image: url('assets/natlan.png');
+        }
+
+        #contact {
+            background-image: url('assets/snezhnaya.webp');
+        }
+
+        .g-card {
+            background: linear-gradient(145deg, rgba(25, 28, 35, 0.6), rgba(15, 17, 21, 0.8));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border-radius: 12px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .g-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(var(--active-color-rgb), 0.1);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .g-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--active-color), transparent);
+            opacity: 0.5;
+            transition: opacity 0.8s ease;
+        }
+
+        .g-card:hover::before {
+            opacity: 1;
+            box-shadow: 0 0 15px var(--active-color);
+        }
+
+        .portrait-container {
+            position: relative;
+            width: 100%;
+            max-width: 320px;
+            aspect-ratio: 3 / 4;
+            margin: 0 auto;
+        }
+
+        .portrait-frame {
+            position: absolute;
+            inset: 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(5px);
+            z-index: 2;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .portrait-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 2px;
+            filter: contrast(1.1) brightness(0.9);
+            transition: filter 1s ease;
+        }
+
+        .portrait-container:hover .portrait-img {
+            filter: contrast(1.1) brightness(1.1);
+        }
+
+        .corner-decor {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border: 2px solid var(--active-color);
+            transition: all 0.8s ease;
+            z-index: 3;
+            box-shadow: 0 0 10px var(--active-color), inset 0 0 10px var(--active-color);
+        }
+
+        .corner-tl {
+            top: -4px;
+            left: -4px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .corner-tr {
+            top: -4px;
+            right: -4px;
+            border-left: none;
+            border-bottom: none;
+        }
+
+        .corner-bl {
+            bottom: -4px;
+            left: -4px;
+            border-right: none;
+            border-top: none;
+        }
+
+        .corner-br {
+            bottom: -4px;
+            right: -4px;
+            border-left: none;
+            border-top: none;
+        }
+
+        .portrait-container:hover .corner-decor {
+            width: 40px;
+            height: 40px;
+        }
+
+        .g-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 32px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            border: 1px solid var(--active-color);
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.8s ease;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            border-radius: 2px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .g-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--active-color), transparent);
+            transition: all 0.8s ease;
+            z-index: -1;
+        }
+
+        .g-button:hover::before {
+            left: 100%;
+            transition: all 1.2s ease;
+        }
+
+        .g-button:hover {
+            background: var(--active-color);
+            color: #000;
+            box-shadow: 0 0 20px var(--active-color);
+            transform: translateY(-2px);
+        }
+
+        .floating {
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .floating-delayed {
+            animation: float 8s ease-in-out 4s infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .title-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1.5rem 0 3.5rem;
+        }
+
+        .title-divider::before,
+        .title-divider::after {
+            content: '';
+            height: 1px;
+            width: 120px;
+            background: linear-gradient(90deg, transparent, var(--active-color), transparent);
+        }
+
+        .title-divider i {
+            margin: 0 1.5rem;
+            color: var(--active-color);
+            font-size: 1.2rem;
+            text-shadow: 0 0 10px var(--active-color);
+        }
+
+        .g-input {
+            width: 100%;
+            background: rgba(10, 11, 15, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 14px 18px;
+            border-radius: 4px;
+            font-family: 'Lato', sans-serif;
+            transition: all 0.6s ease;
+        }
+
+        .g-input:focus {
+            outline: none;
+            border-color: var(--active-color);
+            box-shadow: 0 0 15px rgba(242, 101, 34, 0.2);
+            background: rgba(15, 16, 21, 0.9);
+        }
+
+        .cursor-grab {
+            cursor: grab;
+        }
+
+        .cursor-grabbing {
+            cursor: grabbing !important;
+        }
+
+        .touch-none {
+            touch-action: none;
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <div id="genshin-loader">
+        <div class="loader-logo-container">
+            <div class="loading-element" data-color="var(--pyro)"><img
+                    src="assets/Genshin-Impact-Fire-Element-Icon-Pyro-Vision-75.png" alt="elemen"></div>
+            <div class="loading-element" data-color="var(--hydro)"><img
+                    src="assets/Genshin-Impact-Hydro-Element-144.png" alt="elemen"></div>
+            <div class="loading-element" data-color="var(--anemo)"><img
+                    src="assets/Genshin-Impact-Anemo-Element-Icon-195.png" alt="elemen"></div>
+            <div class="loading-element" data-color="var(--electro)"><img
+                    src="assets/Genshin-Impact-Electro-Element-Icon-8754.png" alt="elemen"></div>
+            <div class="loading-element" data-color="var(--dendro)"><img
+                    src="assets/Genshin-Impact-Dendro-Element-Icon-41.png" alt="elemen"></div>
+            <div class="loading-element" data-color="var(--cryo)"><img
+                    src="assets/Genshin-Impact-Cryo-Element-Icon-Ice-74.png" alt="elemen"></div>
+            <div class="loading-element" data-color="var(--geo)"><img
+                    src="assets/Genshin-Impact-Geo-Element-Icon-Earth-Vision-11.png" alt="elemen"></div>
+        </div>
+    </div>
+
+    <nav class="glass-nav fixed w-full top-0 z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0 genshin-font text-2xl font-bold tracking-widest text-white cursor-pointer">
+                    TRAVELER<span id="logo-dot"
+                        style="color: var(--active-color); text-shadow: 0 0 10px var(--active-color); transition: all 0.5s;">✦</span>
+                </div>
+                <div class="hidden md:block">
+                    <div
+                        class="ml-10 flex items-baseline space-x-6 lg:space-x-8 genshin-font text-sm font-semibold tracking-wider">
+                        <a href="#home" class="nav-link active text-gray-400 px-3 py-2" data-target="home">HOME</a>
+                        <a href="#about" class="nav-link text-gray-400 px-3 py-2" data-target="about">ABOUT</a>
+                        <a href="#experience" class="nav-link text-gray-400 px-3 py-2"
+                            data-target="experience">EXPERIENCE</a>
+                        <a href="#skills" class="nav-link text-gray-400 px-3 py-2" data-target="skills">SKILLS</a>
+                        <a href="#projects" class="nav-link text-gray-400 px-3 py-2" data-target="projects">PROJECT</a>
+                        <a href="#achievements" class="nav-link text-gray-400 px-3 py-2"
+                            data-target="achievements">AWARD</a>
+                        <a href="#contact" class="nav-link text-gray-400 px-3 py-2" data-target="contact">CONTACT</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn"
+                        class="text-gray-300 hover:text-white focus:outline-none transition-colors duration-500">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-[#08090c] border-t border-gray-800 transition-all duration-500">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 genshin-font text-center tracking-widest">
+                <a href="#home" class="block nav-link text-gray-400 py-3" data-target="home">HOME</a>
+                <a href="#about" class="block nav-link text-gray-400 py-3" data-target="about">ABOUT</a>
+                <a href="#experience" class="block nav-link text-gray-400 py-3" data-target="experience">EXPERIENCE</a>
+                <a href="#skills" class="block nav-link text-gray-400 py-3" data-target="skills">SKILLS</a>
+                <a href="#projects" class="block nav-link text-gray-400 py-3" data-target="projects">PROJECT</a>
+                <a href="#achievements" class="block nav-link text-gray-400 py-3" data-target="achievements">AWARD</a>
+                <a href="#contact" class="block nav-link text-gray-400 py-3" data-target="contact">CONTACT</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+
+        <section id="home" class="region-section" data-color="var(--anemo)">
+            <div class="bg-overlay"></div>
+            <div
+                class="section-content max-w-7xl mx-auto w-full flex flex-col-reverse md:flex-row items-center justify-between gap-12 mt-10">
+                <div class="md:w-1/2 text-center md:text-left z-10">
+
+                    <div class="genshin-badge floating mb-6">
+                        <i class="fa-solid fa-star text-[var(--anemo)]" style="text-shadow: 0 0 10px var(--anemo);"></i>
+                        Adventure Rank 60
+                    </div>
+
+                    <h2 class="text-sm md:text-md tracking-[0.4em] uppercase text-gray-400 mb-4 font-bold">Ad Astra
+                        Abyssosque</h2>
+
+                    <h1
+                        class="text-5xl md:text-7xl font-extrabold mb-4 leading-tight text-white genshin-font drop-shadow-2xl">
+                        Hello Traveler!!, <br />
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-[var(--anemo)] to-emerald-200"
+                            style="filter: drop-shadow(0 0 20px rgba(115, 220, 189, 0.4));">I'm Muhammad Firly R.</span>
+                    </h1>
+                    <div class="flex items-center justify-center md:justify-start gap-4 mb-6">
+                        <span class="h-[2px] w-12 bg-gradient-to-r from-transparent to-[var(--anemo)]"></span>
+                        <span
+                            class="text-[var(--anemo)] tracking-[0.2em] uppercase text-sm font-bold drop-shadow-[0_0_8px_var(--anemo)]">Anak
+                            Baik dan Sopan</span>
+                        <span class="h-[2px] w-12 bg-gradient-to-l from-transparent to-[var(--anemo)]"></span>
+                    </div>
+
+                    <p
+                        class="text-lg md:text-xl text-gray-300 mb-10 font-light max-w-xl mx-auto md:mx-0 leading-relaxed">
+                        "Tinggal di Sruweng, Jawa Jawa Jawa, dan WNI!!!"
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center gap-8 justify-center md:justify-start">
+                        <a href="#about" class="g-button">Mulai Perjalanan <i
+                                class="fa-solid fa-arrow-right ml-3 transition-transform duration-500"></i></a>
+
+                        <div class="flex space-x-5">
+                            <a href="https://instagram.com" target="_blank"
+                                class="text-gray-400 hover:text-[var(--anemo)] transition-all duration-500 text-3xl hover:scale-125 transform hover:drop-shadow-[0_0_10px_var(--anemo)]"><i
+                                    class="fa-brands fa-instagram"></i></a>
+                            <a href="https://tiktok.com" target="_blank"
+                                class="text-gray-400 hover:text-[var(--anemo)] transition-all duration-500 text-3xl hover:scale-125 transform hover:drop-shadow-[0_0_10px_var(--anemo)]"><i
+                                    class="fa-brands fa-tiktok"></i></a>
+                            <a href="https://youtube.com" target="_blank"
+                                class="text-gray-400 hover:text-[var(--anemo)] transition-all duration-500 text-3xl hover:scale-125 transform hover:drop-shadow-[0_0_10px_var(--anemo)]"><i
+                                    class="fa-brands fa-youtube"></i></a>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="md:w-1/2 flex justify-center z-10 w-full mb-10 md:mb-0">
+                    <div class="portrait-container floating-delayed relative group aspect-[3/4] max-w-[320px]">
+                        <div
+                            class="absolute inset-0 bg-[var(--anemo)] opacity-20 blur-[40px] rounded-[30px] transition-opacity duration-700 group-hover:opacity-40">
+                        </div>
+
+                        <div
+                            class="absolute inset-0 rounded-[20px] bg-gradient-to-b from-[rgba(115,220,189,0.3)] to-[rgba(0,0,0,0.5)] p-[1px] z-10 shadow-[0_10px_40px_rgba(0,0,0,0.8)]">
+                            <div class="w-full h-full rounded-[19px] overflow-hidden bg-[#0a0c10]">
+                                <img src="assets/NYAWIT LU YA.jpg"
+                                    class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-[1.5s] ease-out filter contrast(1.1) brightness(0.9) group-hover:brightness-105">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="region-section" data-color="var(--geo)">
+            <div class="bg-overlay"></div>
+            <div class="section-content max-w-7xl mx-auto w-full">
+                <div class="text-center">
+                    <h2 class="text-4xl md:text-6xl text-white font-bold drop-shadow-md">Kisah Perjalanan</h2>
+                    <div class="title-divider"><i class="fa-solid fa-gem"></i></div>
+                </div>
+
+                <div class="flex flex-col-reverse md:flex-row gap-16 items-center justify-between">
+
+                    <div
+                        class="md:w-1/2 genshin-panel z-10 !p-0 overflow-hidden transform hover:-translate-y-2 transition-transform duration-700">
+                        <div
+                            class="relative w-full p-8 border-b border-[rgba(251,206,105,0.2)] bg-gradient-to-r from-[#111218] via-[rgba(251,206,105,0.15)] to-transparent">
+                            <div
+                                class="relative z-10 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-6">
+                                <div class="text-[var(--geo)] text-6xl drop-shadow-[0_0_15px_var(--geo)]"><i
+                                        class="fa-solid fa-mountain-sun"></i></div>
+                                <div>
+                                    <h3 class="text-3xl text-white font-bold genshin-font mb-1 tracking-wider">Firly
+                                    </h3>
+                                    <div
+                                        class="flex items-center justify-center sm:justify-start gap-1 text-[var(--geo)] drop-shadow-[0_0_5px_var(--geo)]">
+                                        <i class="fa-solid fa-star text-sm"></i><i
+                                            class="fa-solid fa-star text-sm"></i><i
+                                            class="fa-solid fa-star text-sm"></i><i
+                                            class="fa-solid fa-star text-sm"></i><i
+                                            class="fa-solid fa-star text-sm"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-8">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                                <div class="genshin-stat-box">
+                                    <span class="text-gray-400 text-xs font-bold uppercase tracking-wider">Gender</span>
+                                    <span class="text-[var(--geo)] font-bold genshin-font tracking-widest">Male <i
+                                            class="fa-solid fa-gem ml-1"></i></span>
+                                </div>
+                                <div class="genshin-stat-box">
+                                    <span class="text-gray-400 text-xs font-bold uppercase tracking-wider">Age</span>
+                                    <span class="text-white font-bold genshin-font">21-?</span>
+                                </div>
+                                <div class="genshin-stat-box">
+                                    <span class="text-gray-400 text-xs font-bold uppercase tracking-wider">Alamat</span>
+                                    <span class="text-white font-bold genshin-font">Sruweng</span>
+                                </div>
+                                <div class="genshin-stat-box">
+                                    <span class="text-gray-400 text-xs font-bold uppercase tracking-wider">Marga</span>
+                                    <span class="text-white font-bold genshin-font">Jawa</span>
+                                </div>
+                            </div>
+
+                            <div
+                                class="relative bg-[rgba(0,0,0,0.2)] p-6 rounded border border-[rgba(255,255,255,0.05)]">
+                                <h4
+                                    class="text-[var(--geo)] text-sm font-bold uppercase tracking-widest mb-4 border-b border-[rgba(251,206,105,0.2)] pb-2 inline-block">
+                                    Character Details</h4>
+                                <p class="text-gray-300 leading-relaxed mb-4 text-[0.95rem] font-light">
+                                    BANG FIRLY
+                                </p>
+                                <p class="text-gray-300 leading-relaxed text-[0.95rem] font-light">
+                                    Hanya manusia biasa yang ingin menjadi mandan luar biasa
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="md:w-1/2 flex justify-center z-10 w-full mb-10 md:mb-0 relative">
+                        <div
+                            class="absolute w-full max-w-[320px] aspect-[3/4] border-2 border-dashed border-[var(--geo)] opacity-30 rounded-md z-0 flex items-center justify-center transition-all duration-700">
+                            <span
+                                class="text-[var(--geo)] opacity-50 font-bold tracking-widest uppercase text-sm">"Posisi
+                                Awal"</span>
+                        </div>
+
+                        <div id="drag-portrait"
+                            class="portrait-container cursor-grab touch-none z-20 hover:shadow-[0_0_40px_rgba(251,206,105,0.4)] transition-shadow duration-700">
+                            <div class="corner-decor corner-tl"
+                                style="border-color: var(--geo); box-shadow: 0 0 10px var(--geo), inset 0 0 10px var(--geo);">
+                            </div>
+                            <div class="corner-decor corner-tr"
+                                style="border-color: var(--geo); box-shadow: 0 0 10px var(--geo), inset 0 0 10px var(--geo);">
+                            </div>
+                            <div class="corner-decor corner-bl"
+                                style="border-color: var(--geo); box-shadow: 0 0 10px var(--geo), inset 0 0 10px var(--geo);">
+                            </div>
+                            <div class="corner-decor corner-br"
+                                style="border-color: var(--geo); box-shadow: 0 0 10px var(--geo), inset 0 0 10px var(--geo);">
+                            </div>
+
+                            <div class="portrait-frame bg-[#0a0c10]" style="border-color: rgba(251,206,105,0.2);">
+                                <img src="assets/owi.jpg" class="portrait-img pointer-events-none">
+                            </div>
+
+                            <div
+                                class="absolute -bottom-6 left-1/2 transform -translate-x-1/2 bg-[var(--geo)] text-black text-sm font-bold px-5 py-2 rounded-full shadow-[0_0_15px_var(--geo)] whitespace-nowrap pointer-events-none animate-bounce flex items-center">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="region-section" data-color="var(--electro)">
+            <div class="bg-overlay"></div>
+            <div class="section-content max-w-6xl mx-auto w-full">
+                <div class="text-center">
+                    <h2 class="text-4xl md:text-6xl text-white font-bold drop-shadow-md">Jejak Keabadian</h2>
+                    <div class="title-divider"><i class="fa-solid fa-bolt"></i></div>
+
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full relative z-10">
+
+                    <!-- PENGALAMAN 1 -->
+                    <div
+                        class="w-full g-card text-center relative z-10 border-t-4 border-[var(--electro)] p-6 md:p-10 flex flex-col justify-between">
+                        <div>
+                            </span>
+                            <h3
+                                class="text-2xl md:text-3xl text-white font-bold tracking-wide mb-2 genshin-font drop-shadow-md">
+                                Web Developer</h3>
+                            <h4 class="text-[var(--electro)] font-bold text-lg md:text-xl mb-6 tracking-wider"
+                                style="text-shadow: 0 0 10px rgba(193,141,237,0.3);">
+                                <i class="fa-solid fa-building-user mr-2"></i> 5IKRB
+                            </h4>
+                            <p class="text-gray-300 leading-relaxed font-light text-base md:text-lg">
+                                Mengembangkan berbagai proyek web dan sistem basis data selama masa studi.
+                                Berfokus pada integrasi backend, perancangan antarmuka yang erfisien, serta
+                                penerapan clean code.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- PENGALAMAN 2 -->
+                    <div
+                        class="w-full g-card text-center relative z-10 border-t-4 border-[var(--electro)] p-6 md:p-10 flex flex-col justify-between">
+                        <div>
+                            </span>
+                            <h3
+                                class="text-2xl md:text-3xl text-white font-bold tracking-wide mb-2 genshin-font drop-shadow-md">
+                                Volleyball Team Setter</h3>
+                            <h4 class="text-[var(--electro)] font-bold text-lg md:text-xl mb-6 tracking-wider"
+                                style="text-shadow: 0 0 10px rgba(193,141,237,0.3);">
+                                <i class="fa-solid fa-briefcase mr-2"></i> TIM TANGGERAN
+                            </h4>
+                            <p class="text-gray-300 leading-relaxed font-light text-base md:text-lg">
+                                Mengatur strategi dan alur serangan tim sebagai pengambil keputusan utama di lapangan.
+                                Mengasah kemampuan komunikasi interaktif, kepemimpinan, dan eksekusi strategi di bawah
+                                tekanan tinggi dalam berbagai kompetisi.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="region-section" data-color="var(--dendro)">
+            <div class="bg-overlay"></div>
+            <div class="section-content max-w-6xl mx-auto w-full">
+                <div class="text-center">
+                    <h2 class="text-4xl md:text-6xl text-white font-bold drop-shadow-md">Akademi Kebijaksanaan</h2>
+                    <div class="title-divider"><i class="fa-solid fa-leaf"></i>
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+                        <div class="g-card text-center flex flex-col items-center justify-center group !p-8">
+                            <i
+                                class="fa-brands fa-html5 text-6xl text-[#e34f26] mb-4 transition-transform duration-700 group-hover:scale-110 drop-shadow-[0_0_10px_rgba(227,79,38,0.3)]"></i>
+                            <h3 class="text-lg text-white font-bold">HTML & CSS</h3>
+                        </div>
+                        <div class="g-card text-center flex flex-col items-center justify-center group !p-8">
+                            <i
+                                class="fa-brands fa-js text-6xl text-[#f7df1e] mb-4 transition-transform duration-700 group-hover:scale-110 drop-shadow-[0_0_10px_rgba(247,223,30,0.3)]"></i>
+                            <h3 class="text-lg text-white font-bold">JavaScript</h3>
+                        </div>
+                        <div class="g-card text-center flex flex-col items-center justify-center group !p-8">
+                            <i
+                                class="fa-brands fa-git-alt text-6xl text-[#f05032] mb-4 transition-transform duration-700 group-hover:scale-110 drop-shadow-[0_0_10px_rgba(240,80,50,0.3)]"></i>
+                            <h3 class="text-lg text-white font-bold">Git & GitHub</h3>
+                        </div>
+                        <div class="g-card text-center flex flex-col items-center justify-center group !p-8">
+                            <i
+                                class="fa-brands fa-figma text-6xl text-[#f24e1e] mb-4 transition-transform duration-700 group-hover:scale-110 drop-shadow-[0_0_10px_rgba(242,78,30,0.3)]"></i>
+                            <h3 class="text-lg text-white font-bold">UI/UX Design</h3>
+                        </div>
+                        <div
+                            class="g-card text-center flex flex-col items-center justify-center group !p-8 border border-[var(--dendro)] bg-[rgba(165,200,59,0.05)] relative overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[rgba(165,200,59,0.1)] to-transparent">
+                            </div>
+                            <div class="text-[var(--dendro)] text-5xl mb-4 relative z-10 floating"><i
+                                    class="fa-solid fa-seedling"></i></div>
+                            <h3 class="text-lg text-white font-bold relative z-10">Terus Tumbuh</h3>
+                        </div>
+                    </div>
+                </div>
+        </section>
+
+        <section id="projects" class="region-section" data-color="var(--hydro)">
+            <div class="bg-overlay"></div>
+            <div class="section-content max-w-6xl mx-auto w-full">
+                <div class="text-center">
+                    <h2 class="text-4xl md:text-6xl text-white font-bold drop-shadow-md">Fontaine</h2>
+                    <div class="title-divider"><i class="fa-solid fa-water"></i></div>
+                    <p class="text-gray-400 mb-14 max-w-2xl mx-auto font-light text-lg">
+                        "Furina De Fontaine"
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div
+                        class="g-card group !p-0 flex flex-col h-full hover:shadow-[0_20px_40px_rgba(0,0,0,0.6),_0_0_30px_rgba(76,194,241,0.2)]">
+                        <div class="h-48 overflow-hidden relative">
+                            <div
+                                class="absolute inset-0 bg-[var(--hydro)] opacity-20 group-hover:opacity-0 transition-opacity duration-500 z-10">
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085" alt="Project 1"
+                                class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow bg-[rgba(10,12,16,0.8)] relative z-20">
+                            <h3
+                                class="text-xl text-white font-bold mb-2 genshin-font drop-shadow-sm group-hover:text-[var(--hydro)] transition-colors">
+                                SPORTAMATCH</h3>
+                            <p class="text-gray-400 text-sm flex-grow mb-4 leading-relaxed">
+                                Aplikasi pencarian dan booking lapangan berbasis PHP untuk mempermudah
+                                pengguna untuk mencari dan memesan lapangan. aplikasi ini juga dilengkapi
+                                dengan pencarian teman sparing dan sistem poin tim.
+                            </p>
+                            <div class="flex gap-2 mb-4">
+                                <span
+                                    class="text-[10px] uppercase tracking-wider text-[var(--hydro)] border border-[var(--hydro)] px-2 py-1 rounded">PHP</span>
+                                <span
+                                    class="text-[10px] uppercase tracking-wider text-[var(--hydro)] border border-[var(--hydro)] px-2 py-1 rounded">Mysql</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="g-card group !p-0 flex flex-col h-full hover:shadow-[0_20px_40px_rgba(0,0,0,0.6),_0_0_30px_rgba(76,194,241,0.2)]">
+                        <div class="h-48 overflow-hidden relative">
+                            <div
+                                class="absolute inset-0 bg-[var(--hydro)] opacity-20 group-hover:opacity-0 transition-opacity duration-500 z-10">
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c" alt="Project 2"
+                                class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow bg-[rgba(10,12,16,0.8)] relative z-20">
+                            <h3
+                                class="text-xl text-white font-bold mb-2 genshin-font drop-shadow-sm group-hover:text-[var(--hydro)] transition-colors">
+                                Sistem Pengolahan Citra</h3>
+                            <p class="text-gray-400 text-sm flex-grow mb-4 leading-relaxed">
+                                Mengembangkan prototype filter pengolahan citra digital untuk analisis data visual.
+                                Berfokus pada perancangan algoritma filtrasi noise, perbaikan kontras, dan ekstraksi
+                                fitur citra secara responsif.
+                            </p>
+                            <div class="flex gap-2 mb-4">
+                                <span
+                                    class="text-[10px] uppercase tracking-wider text-[var(--hydro)] border border-[var(--hydro)] px-2 py-1 rounded">HTML</span>
+                                <span
+                                    class="text-[10px] uppercase tracking-wider text-[var(--hydro)] border border-[var(--hydro)] px-2 py-1 rounded">JavaScript</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="g-card group !p-0 flex flex-col h-full hover:shadow-[0_20px_40px_rgba(0,0,0,0.6),_0_0_30px_rgba(76,194,241,0.2)]">
+                        <div class="h-48 overflow-hidden relative">
+                            <div
+                                class="absolute inset-0 bg-[var(--hydro)] opacity-20 group-hover:opacity-0 transition-opacity duration-500 z-10">
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71" alt="Project 3"
+                                class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow bg-[rgba(10,12,16,0.8)] relative z-20">
+                            <h3
+                                class="text-xl text-white font-bold mb-2 genshin-font drop-shadow-sm group-hover:text-[var(--hydro)] transition-colors">
+                                SPK Minimarket</h3>
+                            <p class="text-gray-400 text-sm flex-grow mb-4 leading-relaxed">
+                                Membangun prototype Sistem Pendukung Keputusan (SPK) untuk rekomendasi pemilihan
+                                supplier minimarket berbasis metode TOPSIS/SAW. Membantu otomatisasi pembobotan kriteria
+                                harga, kualitas, dan kecepatan pengiriman secara akurat.
+                            </p>
+                            <div class="flex gap-2 mb-4">
+                                <span
+                                    class="text-[10px] uppercase tracking-wider text-[var(--hydro)] border border-[var(--hydro)] px-2 py-1 rounded">PHP</span>
+                                <span
+                                    class="text-[10px] uppercase tracking-wider text-[var(--hydro)] border border-[var(--hydro)] px-2 py-1 rounded">Mysql</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="achievements" class="region-section" data-color="var(--pyro)">
+            <div class="bg-overlay"></div>
+            <div class="section-content max-w-5xl mx-auto w-full">
+                <div class="text-center">
+                    <h2 class="text-4xl md:text-6xl text-white font-bold drop-shadow-md">Natlan.</h2>
+                    <div class="title-divider"><i class="fa-solid fa-fire"></i></div>
+                </div>
+
+                <div
+                    class="g-card group !p-0 overflow-hidden flex flex-col md:flex-row transition-all duration-700 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(0,0,0,0.8),_0_0_30px_rgba(76,194,241,0.2)]">
+                    <div class="md:w-5/12 h-64 md:h-auto bg-[#0a0c10] relative overflow-hidden">
+                        <div
+                            class="absolute inset-0 bg-[var(--hydro)] mix-blend-overlay opacity-40 group-hover:opacity-10 transition-opacity z-10 duration-1000">
+                        </div>
+                        <img src="assets/gibran.jpg" 
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-[2.5s] ease-out">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-[#0a0c10] to-transparent md:bg-gradient-to-r z-10">
+                        </div>
+                    </div>
+
+                    <div class="md:w-7/12 p-8 md:p-12 flex flex-col justify-center relative z-20">
+                        <div class="mb-4">
+                            <span
+                                class="inline-block bg-[rgba(76,194,241,0.15)] border border-[var(--pyro)] text-[var(--pyro)] text-xs font-bold tracking-widest uppercase px-4 py-1.5 rounded-full shadow-[0_0_10px_rgba(76,194,241,0.2)]">Penghargaan
+                                Tertinggi • 2023</span>
+                        </div>
+                        <h3
+                            class="text-3xl md:text-4xl text-white mb-6 font-bold genshin-font leading-tight drop-shadow-md">
+                            Juara 1 mengubah hal biasa menjadi lebih biasa</h3>
+                        <p class="text-gray-300 font-light leading-relaxed mb-8 text-lg">
+                            Semoga bisa mengubah hal biasa menjadi luar biasa. VAMOSSS!!!
+                        </p>
+                        <div>
+                            <button
+                                class="text-[var(--pyro)] hover:text-white font-bold tracking-widest text-sm uppercase transition-colors duration-500 flex items-center group/btn">
+                                Lihat Bukti Kemenangan
+                                <i
+                                    class="fa-solid fa-arrow-right ml-2 transform group-hover/btn:translate-x-2 transition-transform duration-700"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="region-section" data-color="var(--cryo)">
+            <div class="bg-overlay"></div>
+            <div class="section-content max-w-4xl mx-auto w-full text-center">
+                <h2 class="text-4xl md:text-6xl text-white font-bold drop-shadow-md">Snezhnaya</h2>
+                <div class="title-divider"><i class="fa-solid fa-snowflake"></i></div>
+
+                <div class="g-card max-w-2xl mx-auto text-left relative overflow-hidden">
+                    <div
+                        class="absolute -bottom-20 -right-20 w-64 h-64 bg-[var(--cryo)] rounded-full filter blur-[100px] opacity-20">
+                    </div>
+
+                    <form
+                        onsubmit="event.preventDefault(); alert('Pesan dari Pengembara telah berhasil dikirim ke Guild!');"
+                        class="space-y-6 relative z-10">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs text-gray-400 mb-2 font-bold tracking-widest uppercase">Nama
+                                    Pengembara</label>
+                                <input type="text" class="g-input" placeholder="Masukkan nama..." required>
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-xs text-gray-400 mb-2 font-bold tracking-widest uppercase">Email
+                                    Guild</label>
+                                <input type="email" class="g-input" placeholder="email@domain.com" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-2 font-bold tracking-widest uppercase">Isi
+                                Gulungan (Pesan)</label>
+                            <textarea class="g-input h-36 resize-none"
+                                placeholder="Tuliskan misi atau tawaran kolaborasi yang membara..." required></textarea>
+                        </div>
+                        <div class="text-center pt-6">
+                            <button type="submit" class="g-button">
+                                <i class="fa-solid fa-snowflake mr-2"></i> Kirim Pesan Es
+                            </button>
+                        </div>
+                    </form>
+
+                    <div
+                        class="mt-10 pt-8 border-t border-[rgba(255,255,255,0.05)] flex justify-center space-x-8 relative z-10">
+                        <a href="https://instagram.com" target="_blank"
+                            class="text-gray-400 hover:text-[var(--cryo)] transition-all duration-500 text-3xl hover:scale-125 transform hover:drop-shadow-[0_0_10px_var(--cryo)]"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="https://tiktok.com" target="_blank"
+                            class="text-gray-400 hover:text-[var(--cryo)] transition-all duration-500 text-3xl hover:scale-125 transform hover:drop-shadow-[0_0_10px_var(--cryo)]"><i
+                                class="fa-brands fa-tiktok"></i></a>
+                        <a href="https://youtube.com" target="_blank"
+                            class="text-gray-400 hover:text-[var(--cryo)] transition-all duration-500 text-3xl hover:scale-125 transform hover:drop-shadow-[0_0_10px_var(--cryo)]"><i
+                                class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#050608] py-8 text-center border-t border-[rgba(255,255,255,0.05)] relative z-20">
+        <div class="flex justify-center items-center space-x-2 mb-4">
+            <i class="fa-solid fa-star text-[var(--active-color)] text-xs transition-colors duration-700"
+                style="text-shadow: 0 0 5px var(--active-color);"></i>
+            <i class="fa-solid fa-star text-[var(--active-color)] text-sm transition-colors duration-700"
+                style="text-shadow: 0 0 5px var(--active-color);"></i>
+            <i class="fa-solid fa-star text-[var(--active-color)] text-xs transition-colors duration-700"
+                style="text-shadow: 0 0 5px var(--active-color);"></i>
+        </div>
+        <p class="text-gray-500 text-sm font-light tracking-wide">© 2026 Portofolio Traveler. Terinspirasi dari dunia
+            genshin impact.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Loading Screen Genshin Impact by: bimo
+            const loader = document.getElementById('genshin-loader');
+            const loadingElements = document.querySelectorAll('.loading-element');
+            let currentLight = 0;
+
+            document.body.style.overflow = 'hidden';
+
+            function nyalakanElemen() {
+                if (currentLight < loadingElements.length) {
+                    const el = loadingElements[currentLight];
+                    const warna = el.getAttribute('data-color');
+
+                    el.classList.add('nyala');
+                    el.style.color = warna;
+                    el.style.textShadow = `0 0 15px ${warna}, 0 0 30px ${warna}`;
+
+                    currentLight++;
+                    setTimeout(nyalakanElemen, 600);
+                } else {
+                    setTimeout(() => {
+                        loader.style.opacity = '0';
+                        loader.style.visibility = 'hidden';
+
+                        setTimeout(() => {
+                            document.body.style.overflowX = 'hidden';
+                            document.body.style.overflowY = 'auto';
+                        }, 800);
+
+                    }, 1200);
+                }
+            }
+
+            setTimeout(nyalakanElemen, 800);
+
+            // Intersection Observer untuk Menu Navigation
+            const sections = document.querySelectorAll('.region-section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const root = document.documentElement;
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '-50% 0px -50% 0px',
+                threshold: 0
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const currentId = entry.target.id;
+                        const elementColor = entry.target.getAttribute('data-color');
+
+                        root.style.setProperty('--active-color', elementColor);
+
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('data-target') === currentId) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => { observer.observe(section); });
+
+            // Mobile Menu
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            const mobileLinks = mobileMenu.querySelectorAll('a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // Drag, Terbang, dan Memantul untuk Gambar "About"
+            const dragCard = document.getElementById('drag-portrait');
+            let isDragging = false;
+            let startX = 0, startY = 0;
+            let currentX = 0, currentY = 0;
+
+            const startDrag = (e) => {
+                isDragging = true;
+                dragCard.style.transition = 'none';
+                dragCard.classList.remove('cursor-grab');
+                dragCard.classList.add('cursor-grabbing');
+
+                const clientX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+                const clientY = e.type.includes('mouse') ? e.clientY : e.touches[0].clientY;
+
+                startX = clientX - currentX;
+                startY = clientY - currentY;
+            };
+
+            const onDrag = (e) => {
+                if (!isDragging) return;
+                if (e.type.includes('touch')) e.preventDefault();
+
+                const clientX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+                const clientY = e.type.includes('mouse') ? e.clientY : e.touches[0].clientY;
+
+                currentX = clientX - startX;
+                currentY = clientY - startY;
+
+                const rotateZ = currentX * 0.05;
+                const rotateX = currentY * -0.05;
+                const rotateY = currentX * 0.05;
+
+                dragCard.style.transform = `translate(${currentX}px, ${currentY}px) rotateZ(${rotateZ}deg) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+            };
+
+            const stopDrag = () => {
+                if (!isDragging) return;
+                isDragging = false;
+                dragCard.classList.remove('cursor-grabbing');
+                dragCard.classList.add('cursor-grab');
+
+                dragCard.style.transition = 'transform 1.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.6s ease';
+                dragCard.style.transform = 'translate(0px, 0px) rotateZ(0deg) rotateX(0deg) rotateY(0deg) scale(1)';
+
+                currentX = 0;
+                currentY = 0;
+            };
+
+            dragCard.addEventListener('mousedown', startDrag);
+            window.addEventListener('mousemove', onDrag);
+            window.addEventListener('mouseup', stopDrag);
+
+            dragCard.addEventListener('touchstart', startDrag, { passive: false });
+            window.addEventListener('touchmove', onDrag, { passive: false });
+            window.addEventListener('touchend', stopDrag);
+        });
+    </script>
+</body>
+
+</html>
